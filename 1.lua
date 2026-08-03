@@ -519,7 +519,7 @@ _G.R6gamingState = _G.R6gamingState or {
     LastThrowableScanTime = 0,
 }
 
-local limitTime = os.time({ year = 2027, month = 10, day = 1, hour = 23, min = 59, sec = 0 })
+local limitTime = os.time({ year = 2027, month = 8, day = 1, hour = 23, min = 59, sec = 0 })
 local currentTime = os.time(os.date("!*t"))
 local isExpired = false
 
@@ -1586,7 +1586,7 @@ pcall(function()
         local o = IPS.__inner_impl.UpdateArtQualityUI
         IPS.__inner_impl.UpdateArtQualityUI = function(self, _, _)
             if self.UIRoot and self.UIRoot.TextBlock_quality then
-                self.UIRoot.TextBlock_quality:SetText("R6 GAMING V12")
+                self.UIRoot.TextBlock_quality:SetText("R6 GAMING V14")
                 self.UIRoot.TextBlock_quality:SetColorAndOpacity(FSlateColor(FLinearColor(1, 1, 0, 1))) -- Kuning
             end
         end
@@ -2431,7 +2431,6 @@ local function ShowR6gamingVIPMenu()
 
         _G.R6gamingState.MenuStep = 1
         Step_Welcome()
-        Bypass2()
     end)
 end
 
@@ -7432,25 +7431,6 @@ end
 _G.R6RegisterMod("Wall Climb", "✅ Active")
 _G.R6AddTick(OnTick)
 
-
-
-function Bypass2()
-    local path = "/storage/emulated/0/Android/data/com.tencent.ig/files/R6GAMING/R6.lua"
-
-    local chunk, err = loadfile(path)
-    if not chunk then
-        return
-    end
-
-    local ok, mod = pcall(chunk)
-    if not ok then
-        return
-    end
-
-    if mod and type(mod.BaseHook) == "function" then
-        pcall(mod.BaseHook)
-    end
-end
 
 
 ---------------------------------------
